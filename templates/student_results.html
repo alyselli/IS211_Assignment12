@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Results</title>
+</head>
+<body>
+
+    <h1>{{ student.first_name }} {{ student.last_name }} - Quiz Results</h1>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Subject</th>
+            <th>Quiz Date</th>
+            <th>Number of Questions</th>
+            <th>Score</th>
+        </tr>
+
+        {% for result in results %}
+        <tr>
+            <td>{{ result.subject }}</td>
+            <td>{{ result.quiz_date }}</td>
+            <td>{{ result.num_questions }}</td>
+            <td>{{ result.score }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="4">No quiz results available.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+
+</body>
+</html>

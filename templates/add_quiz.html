@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Quiz</title>
+</head>
+<body>
+
+    <h1>Add Quiz</h1>
+
+    <form method="POST">
+        <label>Subject:</label>
+        <input type="text" name="subject" required>
+        <br><br>
+
+        <label>Number of Questions:</label>
+        <input type="number" name="num_questions" min="1" required>
+        <br><br>
+
+        <label>Quiz Date:</label>
+        <input type="date" name="quiz_date" required>
+        <br><br>
+
+        <button type="submit">Add Quiz</button>
+    </form>
+
+    <br>
+    <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+
+</body>
+</html>
